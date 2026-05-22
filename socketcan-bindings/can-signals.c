@@ -49,8 +49,15 @@ static void processBoolSignal(const struct can_frame* frame, const struct CanSig
 {
     uint8_t byteNum = sigDesc->start / 8;
     uint8_t valShift = sigDesc->start % 8;
-    uint32_t mask = bitMask[sigDesc->end - sigDesc->start];
+    uint8_t bitLen = sigDesc->end - sigDesc->start;
     uint8_t val;
+
+    if (sigDesc->end < sigDesc->start || bitLen >= (sizeof(bitMask) / sizeof(bitMask[0])) || byteNum >= 8) {
+        syslogger(LOG_ERR, "%s(%u): invalid start/end bit range", sigDesc->sigName, sigDesc->sigId);
+        return;
+    }
+
+    uint32_t mask = bitMask[bitLen];
 
     if (sigBoolClbk) {
         val = frame->data[byteNum];
@@ -70,8 +77,15 @@ static void processUInt8Signal(const struct can_frame* frame, const struct CanSi
 {
     uint8_t byteNum = sigDesc->start / 8;
     uint8_t valShift = sigDesc->start % 8;
-    uint32_t mask = bitMask[sigDesc->end - sigDesc->start];
+    uint8_t bitLen = sigDesc->end - sigDesc->start;
     uint8_t val;
+
+    if (sigDesc->end < sigDesc->start || bitLen >= (sizeof(bitMask) / sizeof(bitMask[0])) || byteNum >= 8) {
+        syslogger(LOG_ERR, "%s(%u): invalid start/end bit range", sigDesc->sigName, sigDesc->sigId);
+        return;
+    }
+
+    uint32_t mask = bitMask[bitLen];
 
     if (sigUInt8Clbk) {
         val = frame->data[byteNum];
@@ -91,8 +105,15 @@ static void processUInt16Signal(const struct can_frame* frame, const struct CanS
 {
     uint8_t byteNum = sigDesc->start / 8;
     uint8_t valShift = sigDesc->start % 8;
-    uint32_t mask = bitMask[sigDesc->end - sigDesc->start];
+    uint8_t bitLen = sigDesc->end - sigDesc->start;
     uint16_t val;
+
+    if (sigDesc->end < sigDesc->start || bitLen >= (sizeof(bitMask) / sizeof(bitMask[0])) || byteNum >= 7) {
+        syslogger(LOG_ERR, "%s(%u): invalid start/end bit range", sigDesc->sigName, sigDesc->sigId);
+        return;
+    }
+
+    uint32_t mask = bitMask[bitLen];
 
     if (sigUInt16Clbk) {
         val = *((uint16_t*)&frame->data[byteNum]);
