@@ -4661,6 +4661,11 @@ static void validateInit ( int maxSize )
 {
     validateCount = maxSize;
     validateIds   = malloc ( maxSize * sizeof(int) );
+    if ( validateIds == NULL )
+    {
+        printf ( "Error: Unable to allocate validateIds array - aborting\n" );
+        exit ( 1 );
+    }
 
     validateReset();
 }
