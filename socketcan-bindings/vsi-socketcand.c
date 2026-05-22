@@ -62,14 +62,14 @@ static void print_usage(char* prg)
 static void writePidFile()
 {
     int fd;
-    char pid[10];
-    
+    char pid[16];
+
     if ((fd = open(pidfile, O_RDWR|O_CREAT, 0600)) == -1) {
         syslogger(LOG_ERR, "cannot open pidfile %s", pidfile);
         exit(-EXIT_FAILURE);
     }
-    
-    sprintf(pid, "%d\n", getpid());
+
+    snprintf(pid, sizeof(pid), "%d\n", getpid());
     
     if (write(fd, pid, strlen(pid)) == -1) {
         syslogger(LOG_ERR, "cannot write pidfile");

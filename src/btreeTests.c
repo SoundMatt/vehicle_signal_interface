@@ -357,7 +357,7 @@ int main ( int argc, char *argv[] )
         //
         data->domainId = i;
         data->signalId = i * 11;
-        sprintf ( data->name, "%lu-%lu", data->domainId, data->signalId );
+        snprintf ( data->name, MAX_NAME_LEN + 1, "%lu-%lu", data->domainId, data->signalId );
         data->name[MAX_NAME_LEN] = 0;
 
         //

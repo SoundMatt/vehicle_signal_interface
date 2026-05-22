@@ -137,7 +137,7 @@ static sharedMemory_t* vsi_core_open_user ( bool createNew )
     //  properly.
     //
     int fd = 0;
-    fd = open ( SHARED_MEMORY_SEGMENT_NAME, O_RDWR|O_CREAT, 0666);
+    fd = open ( SHARED_MEMORY_SEGMENT_NAME, O_RDWR|O_CREAT, 0660);
     if (fd < 0)
     {
         printf ( "Unable to open the VSI core data store[%s] errno: %u[%m].\n",
@@ -259,7 +259,7 @@ static sysMemory_t* vsi_core_open_sys ( bool createNew )
     //  properly.
     //
     int fd = 0;
-    fd = open ( SYS_SHARED_MEMORY_SEGMENT_NAME, O_RDWR|O_CREAT, 0666);
+    fd = open ( SYS_SHARED_MEMORY_SEGMENT_NAME, O_RDWR|O_CREAT, 0660);
     if (fd < 0)
     {
         printf ( "Unable to open the VSI system data store[%s] errno: %u[%m].\n",
