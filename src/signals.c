@@ -2334,6 +2334,7 @@ int vsi_listen_all_in_group ( const group_t groupId,
     tData = malloc ( groupCount * sizeof(threadData_t) );
     if ( ! tData )
     {
+        free ( threadIds );
         return ENOMEM;
     }
     //
@@ -2363,7 +2364,13 @@ int vsi_listen_all_in_group ( const group_t groupId,
         //
         //  Initialize the mutex for this result structure.
         //
-        pthread_mutex_init ( &result->lock, NULL );
+        status = pthread_mutex_init ( &result->lock, NULL );
+        if ( status != 0 )
+        {
+            free ( threadIds );
+            free ( tData );
+            return status;
+        }
 
         //
         //  Specify the domain and signal IDs for the current signal in the
@@ -2404,6 +2411,8 @@ int vsi_listen_all_in_group ( const group_t groupId,
         if ( status != 0 )
         {
             printf ( "Error creating thread: %m\n" );
+            free ( threadIds );
+            free ( tData );
             return status;
         }
         //
